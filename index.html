@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AJUSTA | Soluciones que se adaptan</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px 16px;background:#10131f;color:#f4f6ff;font-family:Arial,sans-serif}
+main{max-width:650px;margin:auto}
+.logo{color:#6ee7d8;font-weight:bold;letter-spacing:3px}
+h1{font-size:42px;line-height:1.1}
+h1 span{color:#6ee7d8}
+p{color:#b8c1d5;line-height:1.6}
+.panel{background:#1b2132;padding:22px;border-radius:20px;margin-top:25px}
+label{display:block;margin:17px 0 8px;font-weight:bold}
+textarea,input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #46516b;background:#111827;color:white;font-size:16px}
+textarea{min-height:90px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#6ee7d8;color:#10131f;font-weight:bold;font-size:16px;margin-top:20px}
+#resultado{display:none}
+li{margin:12px 0;line-height:1.5}
+small{color:#9da9c1}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">✦ AJUSTA</div>
+<h1>Tu problema.<br><span>Una solución que se adapta.</span></h1>
+<p>Cuéntanos qué necesitas y con qué cuentas. Si algo no te sirve, buscamos otra manera.</p>
+
+<div class="panel">
+<form id="formulario">
+<label>¿Qué quieres resolver?</label>
+<textarea id="objetivo" placeholder="Ejemplo: quiero organizar mi semana..." required></textarea>
+
+<label>¿Con qué cuentas?</label>
+<input id="recursos" placeholder="Ejemplo: celular, cuaderno, 30 minutos">
+
+<label>¿Qué presupuesto tienes?</label>
+<select id="presupuesto">
+<option>Cero pesos</option>
+<option>Un presupuesto pequeño</option>
+<option>Tengo algo de presupuesto</option>
+<option>No aplica</option>
+</select>
+
+<label>¿Cuánto tiempo tienes?</label>
+<select id="tiempo">
+<option>15 minutos o menos</option>
+<option>30 minutos</option>
+<option>1 hora</option>
+<option>Varias horas</option>
+</select>
+
+<label>¿Qué no tienes o quieres evitar?</label>
+<input id="limites" placeholder="Ejemplo: no tengo computador">
+
+<button type="submit">AJUSTAR MI SOLUCIÓN →</button>
+</form>
+</div>
+
+<div class="panel" id="resultado">
+<h2>Tu plan inicial</h2>
+<p id="resumen"></p>
+<ol id="pasos"></ol>
+<label>¿Qué debemos cambiar?</label>
+<input id="cambio" placeholder="Ejemplo: no tengo ese material">
+<button id="reajustar">AJUSTAR OTRA VEZ</button>
+</div>
+
+<p><small>AJUSTA · Primera versión de prueba</small></p>
+</main>
+
+<script>
+const formulario=document.getElementById("formulario");
+function crearPlan(){
+const objetivo=document.getElementById("objetivo").value;
+const recursos=document.getElementById("recursos").value||"los recursos que tengas";
+const presupuesto=document.getElementById("presupuesto").value;
+const tiempo=document.getElementById("tiempo").value;
+const limites=document.getElementById("limites").value;
+const cambio=document.getElementById("cambio").value;
+
+document.getElementById("resumen").textContent=
+"Quieres: "+objetivo+". Tienes: "+recursos+". Presupuesto: "+presupuesto+". Tiempo: "+tiempo+". "+(limites?"Debemos evitar: "+limites+". ":"")+(cambio?"Nuevo ajuste: "+cambio+".":"");
+
+const pasos=[
+"Define qué resultado concreto quieres conseguir.",
+"Identifica qué puedes hacer con los recursos que ya tienes.",
+"Empieza con una acción pequeña que puedas completar hoy.",
+"Revisa qué funcionó y qué necesitas cambiar."
+];
+
+if(limites||cambio){
+pasos[1]="Adapta el plan para no depender de lo que no tienes: "+(cambio||limites)+". Busca una alternativa con tus recursos actuales.";
+}
+if(tiempo==="15 minutos o menos"){
+pasos[2]="Dedica máximo 10 minutos a una primera acción sencilla.";
+}
+const lista=document.getElementById("pasos");
+lista.innerHTML="";
+pasos.forEach(p=>{
+const li=document.createElement("li");
+li.textContent=p;
+lista.appendChild(li);
+});
+document.getElementById("resultado").style.display="block";
+document.getElementById("resultado").scrollIntoView({behavior:"smooth"});
+}
+formulario.addEventListener("submit",function(e){
+e.preventDefault();
+crearPlan();
+});
+document.getElementById("reajustar").addEventListener("click",crearPlan);
+</script>
+</body>
+</html>
