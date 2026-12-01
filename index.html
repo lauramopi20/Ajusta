@@ -1,117 +1,211 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AJUSTA | Soluciones que se adaptan</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AJUSTA | Encuentra tu manera</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:25px 16px;background:#10131f;color:#f4f6ff;font-family:Arial,sans-serif}
-main{max-width:650px;margin:auto}
-.logo{color:#6ee7d8;font-weight:bold;letter-spacing:3px}
-h1{font-size:42px;line-height:1.1}
-h1 span{color:#6ee7d8}
-p{color:#b8c1d5;line-height:1.6}
-.panel{background:#1b2132;padding:22px;border-radius:20px;margin-top:25px}
-label{display:block;margin:17px 0 8px;font-weight:bold}
-textarea,input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #46516b;background:#111827;color:white;font-size:16px}
-textarea{min-height:90px}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:#6ee7d8;color:#10131f;font-weight:bold;font-size:16px;margin-top:20px}
-#resultado{display:none}
-li{margin:12px 0;line-height:1.5}
-small{color:#9da9c1}
+body{margin:0;background:#10131f;color:#f5f5ff;font-family:system-ui,Arial,sans-serif}
+main{max-width:680px;margin:auto;padding:24px 17px 55px}
+header{display:flex;align-items:center;gap:10px;color:#75eadc;font-weight:900;letter-spacing:3px}
+.logo{background:linear-gradient(135deg,#a78bfa,#75eadc);color:#10131f;border-radius:12px;padding:9px 13px;font-size:22px}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.08;margin:35px 0 12px}
+h1 span{color:#75eadc}
+p{color:#b9c2d7;line-height:1.6}
+.card{background:#1b2132;border:1px solid #303950;border-radius:19px;padding:20px;margin:18px 0}
+label{display:block;font-weight:700;margin:17px 0 8px}
+input,textarea,select{width:100%;padding:14px;background:#111827;border:1px solid #46516b;border-radius:11px;color:white;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{width:100%;padding:15px;border:0;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
+.primary{background:linear-gradient(90deg,#a78bfa,#75eadc);color:#10131f}
+.secondary{background:#303b55;color:white}
+.alt{background:#393052;color:#e4d9ff}
+.hidden{display:none}
+.tag{color:#75eadc;font-size:12px;font-weight:800;letter-spacing:1px}
+h2{margin:8px 0}
+li{margin:12px 0;line-height:1.5;color:#e8eafa}
+.small{font-size:12px;color:#929db5}
+#result{scroll-margin-top:15px}
 </style>
 </head>
 <body>
 <main>
-<div class="logo">✦ AJUSTA</div>
-<h1>Tu problema.<br><span>Una solución que se adapta.</span></h1>
-<p>Cuéntanos qué necesitas y con qué cuentas. Si algo no te sirve, buscamos otra manera.</p>
+<header><div class="logo">A</div> AJUSTA</header>
 
-<div class="panel">
-<form id="formulario">
-<label>¿Qué quieres resolver?</label>
-<textarea id="objetivo" placeholder="Ejemplo: quiero organizar mi semana..." required></textarea>
+<h1>Tu situación.<br><span>Tu solución.</span></h1>
+<p>No importa qué problema tengas. Cuéntanos qué necesitas, con qué cuentas y qué te limita. Buscaremos una manera de avanzar.</p>
 
-<label>¿Con qué cuentas?</label>
-<input id="recursos" placeholder="Ejemplo: celular, cuaderno, 30 minutos">
-
-<label>¿Qué presupuesto tienes?</label>
-<select id="presupuesto">
-<option>Cero pesos</option>
-<option>Un presupuesto pequeño</option>
-<option>Tengo algo de presupuesto</option>
-<option>No aplica</option>
+<section class="card">
+<form id="form">
+<label for="category">¿Qué tipo de problema quieres resolver?</label>
+<select id="category">
+<option value="estudio">Estudio o aprendizaje</option>
+<option value="trabajo">Trabajo o conseguir ingresos</option>
+<option value="organizacion">Organización y tiempo</option>
+<option value="tecnologia">Tecnología</option>
+<option value="comida">Comida y cocina</option>
+<option value="hogar">Casa y tareas cotidianas</option>
+<option value="dinero">Ahorrar o administrar dinero</option>
+<option value="otro">Otro problema</option>
 </select>
 
-<label>¿Cuánto tiempo tienes?</label>
-<select id="tiempo">
-<option>15 minutos o menos</option>
-<option>30 minutos</option>
-<option>1 hora</option>
+<label for="goal">Cuéntanos exactamente qué necesitas</label>
+<textarea id="goal" required placeholder="Ejemplo: necesito organizar mis tareas porque tengo poco tiempo..."></textarea>
+
+<label for="resources">¿Qué recursos tienes disponibles?</label>
+<input id="resources" placeholder="Ej.: celular, internet, transporte, materiales...">
+
+<label for="budget">¿Cuál es tu presupuesto?</label>
+<select id="budget">
+<option value="0">No tengo dinero para gastar</option>
+<option value="bajo">Tengo un presupuesto pequeño</option>
+<option value="medio">Tengo algo de presupuesto</option>
+<option value="libre">No tengo límite definido</option>
+</select>
+
+<label for="time">¿Cuánto tiempo tienes?</label>
+<select id="time">
+<option>Menos de 30 minutos</option>
+<option>30 minutos a 1 hora</option>
 <option>Varias horas</option>
+<option>Varios días</option>
+<option>Sin límite definido</option>
 </select>
 
-<label>¿Qué no tienes o quieres evitar?</label>
-<input id="limites" placeholder="Ejemplo: no tengo computador">
+<label for="limits">¿Qué no tienes o qué quieres evitar?</label>
+<input id="limits" placeholder="Ej.: no tengo computador, no puedo salir...">
 
-<button type="submit">AJUSTAR MI SOLUCIÓN →</button>
+<button class="primary" type="submit">BUSCAR MI SOLUCIÓN →</button>
 </form>
-</div>
+</section>
 
-<div class="panel" id="resultado">
-<h2>Tu plan inicial</h2>
-<p id="resumen"></p>
-<ol id="pasos"></ol>
-<label>¿Qué debemos cambiar?</label>
-<input id="cambio" placeholder="Ejemplo: no tengo ese material">
-<button id="reajustar">AJUSTAR OTRA VEZ</button>
-</div>
+<section class="card hidden" id="result" aria-live="polite">
+<div class="tag">PROPUESTA AJUSTADA</div>
+<h2 id="title"></h2>
+<p id="intro"></p>
+<h3>Tu plan de acción</h3>
+<ol id="steps"></ol>
+<h3>Lo que necesitas</h3>
+<p id="materials"></p>
+<p class="small" id="reason"></p>
 
-<p><small>AJUSTA · Primera versión de prueba</small></p>
+<button class="secondary" id="notUseful">NO ME SIRVE ESTA SOLUCIÓN</button>
+
+<div id="adjustBox" class="hidden">
+<label for="failure">¿Qué parte no te sirve y por qué?</label>
+<textarea id="failure" placeholder="Ej.: no tengo ese material, es muy costoso, no puedo hacerlo..."></textarea>
+<label for="newResource">¿Qué otra cosa podemos utilizar?</label>
+<input id="newResource" placeholder="Opcional: otro recurso disponible">
+<button class="alt" id="adjust">REAJUSTAR MI SOLUCIÓN ↻</button>
+</div>
+<button class="secondary" id="restart">EMPEZAR OTRO PROBLEMA</button>
+</section>
+
+<footer class="small">
+AJUSTA · Versión experimental 2.0<br>
+Tus respuestas se procesan en este dispositivo. No se envían ni guardan en un servidor.
+</footer>
 </main>
 
 <script>
-const formulario=document.getElementById("formulario");
-function crearPlan(){
-const objetivo=document.getElementById("objetivo").value;
-const recursos=document.getElementById("recursos").value||"los recursos que tengas";
-const presupuesto=document.getElementById("presupuesto").value;
-const tiempo=document.getElementById("tiempo").value;
-const limites=document.getElementById("limites").value;
-const cambio=document.getElementById("cambio").value;
+const $=id=>document.getElementById(id);
+let attempts=0;
 
-document.getElementById("resumen").textContent=
-"Quieres: "+objetivo+". Tienes: "+recursos+". Presupuesto: "+presupuesto+". Tiempo: "+tiempo+". "+(limites?"Debemos evitar: "+limites+". ":"")+(cambio?"Nuevo ajuste: "+cambio+".":"");
+function createPlan(){
+ const category=$("category").value;
+ const goal=$("goal").value.trim();
+ const resources=$("resources").value.trim()||"los recursos que tengas disponibles";
+ const budget=$("budget").value;
+ const time=$("time").value;
+ const limits=$("limits").value.trim();
+ const failure=$("failure").value.trim();
+ const extra=$("newResource").value.trim();
 
-const pasos=[
-"Define qué resultado concreto quieres conseguir.",
-"Identifica qué puedes hacer con los recursos que ya tienes.",
-"Empieza con una acción pequeña que puedas completar hoy.",
-"Revisa qué funcionó y qué necesitas cambiar."
-];
+ if(!goal){alert("Primero cuéntanos qué necesitas resolver.");return;}
 
-if(limites||cambio){
-pasos[1]="Adapta el plan para no depender de lo que no tienes: "+(cambio||limites)+". Busca una alternativa con tus recursos actuales.";
+ const restriction=(limits+" "+failure).toLowerCase();
+ const noMoney=budget==="0"||/sin dinero|no tengo dinero|no puedo pagar/i.test(restriction);
+ const noInternet=/sin internet|no tengo internet/i.test(restriction);
+ let title="",intro="",steps=[],materials=[];
+
+ if(category==="estudio"){
+ title="Vamos a dividirlo en partes pequeñas";
+ intro="Para aprender algo o completar una tarea, conviene identificar primero qué debes conseguir y trabajar por partes.";
+ steps=["Escribe el resultado exacto que necesitas conseguir.","Separa el trabajo en partes pequeñas y ordénalas por importancia.","Empieza por la parte que más entiendes para ganar avance.","Dedica un bloque de tiempo a la parte más difícil y anota tus dudas.","Revisa el resultado con las instrucciones originales."];
+ materials=["Tu material de estudio",resources,"Un espacio donde puedas concentrarte"];
+ }
+ else if(category==="trabajo"){
+ title="Construyamos una ruta para conseguir oportunidades";
+ intro="Antes de buscar cualquier oportunidad, identifica qué sabes hacer, qué puedes ofrecer y qué condiciones necesitas respetar.";
+ steps=["Haz una lista de tres habilidades que ya tienes.","Elige una que puedas ofrecer sin comprar materiales.","Prepara una muestra sencilla de lo que sabes hacer.","Identifica personas o negocios conocidos que podrían necesitar ese servicio.","Presenta tu muestra y pregunta si necesitan ayuda. Verifica las condiciones y la legalidad antes de aceptar."];
+ materials=["Tus habilidades",resources,"Un medio seguro para mostrar tus ejemplos"];
+ }
+ else if(category==="organizacion"){
+ title="Recupera el control de tus pendientes";
+ intro="No necesitas resolver todo a la vez. Primero vamos a ordenar lo que tienes pendiente.";
+ steps=["Anota todo lo que necesitas hacer.","Marca lo urgente y lo importante.","Elige una tarea pequeña para comenzar.","Reserva un bloque de tiempo para cada tarea prioritaria.","Al terminar, revisa qué quedó pendiente y reorganiza."];
+ materials=["Papel o notas del celular",resources,"Tu lista de pendientes"];
+ }
+ else if(category==="tecnologia"){
+ title="Vamos a diagnosticar antes de gastar";
+ intro="Antes de comprar o cambiar algo, conviene identificar dónde está el problema.";
+ steps=["Describe qué esperabas que ocurriera y qué ocurre realmente.","Comprueba si el problema aparece siempre o solo en ciertas ocasiones.","Revisa las conexiones, ajustes y mensajes de error relacionados.","Prueba una modificación sencilla y segura a la vez.","Si continúa, registra el error exacto para buscar una solución específica."];
+ materials=["El dispositivo o equipo afectado",resources,"El mensaje de error si aparece"];
+ }
+ else if(category==="comida"){
+ title="Preparemos algo con lo que ya tienes";
+ intro="Primero identifica los ingredientes disponibles y las restricciones. No necesitas comprar ingredientes antes de revisar las alternativas.";
+ steps=["Haz una lista de los ingredientes disponibles.","Comprueba cuáles son compatibles entre sí y están en buen estado.","Elige una preparación sencilla que aproveche esos ingredientes.","Prepara una cantidad pequeña siguiendo una receta segura.","Evalúa el resultado y ajusta la próxima preparación."];
+ materials=["Ingredientes disponibles",resources,"Utensilios adecuados"];
+ }
+ else if(category==="hogar"){
+ title="Resolvamos la tarea por etapas";
+ intro="Vamos a convertir el problema de casa en acciones pequeñas y manejables.";
+ steps=["Identifica qué resultado necesitas obtener.","Separa la tarea en pasos cortos.","Reúne únicamente los materiales necesarios.","Empieza por la parte más sencilla.","Comprueba el resultado y termina los detalles pendientes."];
+ materials=["Materiales que ya tengas",resources,"Un espacio adecuado para trabajar"];
+ }
+ else if(category==="dinero"){
+ title="Primero entendamos a dónde va el dinero";
+ intro="Una decisión útil empieza por conocer los gastos, las prioridades y las alternativas disponibles.";
+ steps=["Anota cuánto dinero tienes disponible.","Registra los gastos necesarios y los que puedes posponer.","Separa las necesidades de los deseos.","Compara alternativas gratuitas o de menor costo antes de comprar.","Revisa el resultado y ajusta tu presupuesto."];
+ materials=["Una nota o tabla en el celular",resources,"Tus gastos aproximados"];
+ }
+ else{
+ title="Primero vamos a entender el problema";
+ intro="No sería útil inventar una solución sin conocer los detalles. Vamos a convertir tu situación en un problema concreto.";
+ steps=["Describe qué está ocurriendo actualmente.","Define qué resultado quieres conseguir.","Identifica qué te impide conseguirlo.","Separa lo que puedes controlar de lo que no puedes controlar.","Prueba una acción pequeña, segura y reversible y revisa el resultado."];
+ materials=["Lo que ya tienes: "+resources,"La información concreta de tu situación"];
+ }
+
+ if(attempts>0){
+  title="Probemos una alternativa diferente";
+  intro="Hemos tenido en cuenta lo que dijiste que no funcionó: "+(failure||limits||"la primera propuesta")+". Esta vez cambiaremos el enfoque.";
+  steps=[
+   "Deja de lado la parte de la propuesta anterior que no te funcionó.",
+   "Utiliza como punto de partida estos recursos: "+(extra||resources)+".",
+   "Divide el objetivo en una acción más pequeña y fácil de comprobar.",
+   "Prueba esa alternativa y observa qué obstáculo aparece.",
+   "Si todavía no funciona, necesitaremos conocer el obstáculo concreto para cambiar el plan."
+  ];
+  materials=[extra||resources,"Alternativas gratuitas o recursos que ya tengas"];
+ }
+
+ $("title").textContent=title;
+ $("intro").textContent=intro+" Tu objetivo: "+goal;
+ $("steps").innerHTML="";
+ steps.forEach(s=>{let li=document.createElement("li");li.textContent=s;$("steps").appendChild(li)});
+ $("materials").textContent=materials.join(" · ");
+ $("reason").textContent="Condiciones consideradas: presupuesto "+$("budget").selectedOptions[0].text.toLowerCase()+", tiempo "+time.toLowerCase()+". "+(limits?"Restricción: "+limits: "");
+ $("result").classList.remove("hidden");
+ $("result").scrollIntoView({behavior:"smooth"});
 }
-if(tiempo==="15 minutos o menos"){
-pasos[2]="Dedica máximo 10 minutos a una primera acción sencilla.";
-}
-const lista=document.getElementById("pasos");
-lista.innerHTML="";
-pasos.forEach(p=>{
-const li=document.createElement("li");
-li.textContent=p;
-lista.appendChild(li);
-});
-document.getElementById("resultado").style.display="block";
-document.getElementById("resultado").scrollIntoView({behavior:"smooth"});
-}
-formulario.addEventListener("submit",function(e){
-e.preventDefault();
-crearPlan();
-});
-document.getElementById("reajustar").addEventListener("click",crearPlan);
+
+$("form").addEventListener("submit",e=>{e.preventDefault();attempts=0;$("failure").value="";$("newResource").value="";$("adjustBox").classList.add("hidden");createPlan()});
+$("notUseful").addEventListener("click",()=>{$("adjustBox").classList.remove("hidden");$("failure").focus()});
+$("adjust").addEventListener("click",()=>{if(!$("failure").value.trim()){alert("Cuéntanos primero qué no te sirvió para poder cambiar la propuesta.");return;}attempts++;createPlan()});
+$("restart").addEventListener("click",()=>{ $("form").reset();$("result").classList.add("hidden");$("adjustBox").classList.add("hidden");attempts=0;window.scrollTo({top:0,behavior:"smooth"});});
 </script>
 </body>
 </html>
